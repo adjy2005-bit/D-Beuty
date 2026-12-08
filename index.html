@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D'Beauty Art, Eyelash & Lash Lift</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Playfair Display (Elegan) & Quicksand (Lucu & Ramah) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome untuk Ikon Media Sosial & Elemen Lucu -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Konfigurasi Warna & Font Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'soft-pink': '#F8C8DC',
+                        'blush-pink': '#F4A6C1',
+                        'rose-pink': '#E75480',
+                        'warm-cream': '#FFF8F0',
+                        'soft-cream': '#FDF2E9',
+                        'rose-gold': '#D4A373',
+                        'cocoa': '#4A353B',
+                        'cocoa-light': '#7A5E66',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Quicksand"', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -5px rgba(231, 84, 128, 0.12)',
+                        'card': '0 12px 35px -8px rgba(74, 53, 59, 0.08)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ================= PENGATURAN DASAR ================= */
+        body {
+            background-color: #FFF8F0;
+            color: #4A353B;
+            font-family: 'Quicksand', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* ================= BACKGROUND ANIMASI PROFESIONAL & ESTETIK ================= */
+        .bg-animated-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+            background: linear-gradient(135deg, #FFF8F0 0%, #FFFFFF 45%, #FDF2E9 75%, #FCE4EC 100%);
+            pointer-events: none;
+        }
+
+        /* Efek Bokeh / Blob Pastel Melayang */
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(65px);
+            opacity: 0.55;
+            animation: floatBlob 18s ease-in-out infinite alternate;
+        }
+        .blob-1 {
+            width: 420px; height: 420px;
+            background: #F8C8DC;
+            top: -100px; left: -80px;
+            animation-duration: 20s;
+        }
+        .blob-2 {
+            width: 380px; height: 380px;
+            background: #FDF2E9;
+            top: 35%; right: -100px;
+            animation-duration: 24s;
+            animation-delay: -5s;
+        }
+        .blob-3 {
+            width: 340px; height: 340px;
+            background: #F4A6C1;
+            bottom: -80px; left: 25%;
+            opacity: 0.35;
+            animation-duration: 22s;
+            animation-delay: -10s;
+        }
+
+        @keyframes floatBlob {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(35px, 25px) scale(1.08); }
+            100% { transform: translate(-25px, 40px) scale(0.95); }
+        }
+
+        /* Efek Kilau / Sparkle Halus */
+        .sparkle-dot {
+            position: absolute;
+            color: #E75480;
+            opacity: 0;
+            animation: twinkle 4.5s ease-in-out infinite;
+            user-select: none;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; transform: scale(0.6) rotate(0deg); }
+            50% { opacity: 0.65; transform: scale(1.15) rotate(20deg); }
+        }
+
+        /* ================= ANIMASI SCROLL REVEAL ================= */
+        .reveal {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ================= ANIMASI FLOATING BADGE ================= */
+        .float-slow {
+            animation: floatY 4s ease-in-out infinite;
+        }
+        .float-delay {
+            animation: floatY 4.5s ease-in-out 1.2s infinite;
+        }
+        @keyframes floatY {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* ================= SLIDER PROMO ================= */
+        .promo-track {
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .promo-slide {
+            min-width: 100%;
+        }
+
+        /* ================= CUSTOM SCROLLBAR ================= */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFF8F0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #F4A6C1;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #E75480;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-soft-pink selection:text-cocoa">
+
+    <!-- ================= BACKGROUND ANIMASI ================= -->
+    <div class="bg-animated-canvas" aria-hidden="true">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <!-- Bintang/Sparkle Berkelip -->
+        <div class="sparkle-dot text-lg" style="top: 14%; left: 12%; animation-delay: 0s;">✦</div>
+        <div class="sparkle-dot text-sm" style="top: 28%; right: 16%; animation-delay: 1.2s;">✧</div>
+        <div class="sparkle-dot text-xl" style="top: 55%; left: 8%; animation-delay: 2.4s;">✦</div>
+        <div class="sparkle-dot text-base" style="top: 72%; right: 10%; animation-delay: 0.8s;">✧</div>
+        <div class="sparkle-dot text-sm" style="top: 86%; left: 48%; animation-delay: 1.8s;">✦</div>
+    </div>
+
+    <!-- ================= NAVBAR (STICKY GLASSMORPHISM) ================= -->
+    <nav class="sticky top-0 z-50 backdrop-blur-md bg-white/80 border-b border-soft-pink/50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo Studio -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <span class="w-10 h-10 rounded-full bg-gradient-to-br from-soft-pink to-rose-pink flex items-center justify-center text-white shadow-soft group-hover:scale-105 transition">
+                        <i class="fa-solid fa-sparkles text-sm"></i>
+                    </span>
+                    <div>
+                        <span class="font-serif text-xl sm:text-2xl font-bold text-cocoa tracking-tight block leading-none">D'Beauty</span>
+                        <span class="text-[11px] font-semibold uppercase tracking-widest text-rose-pink">Nail & Lash Studio</span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <div class="hidden md:flex items-center gap-7 font-semibold text-sm text-cocoa-light">
+                    <a href="#promo" class="hover:text-rose-pink transition">Promo</a>
+                    <a href="#layanan" class="hover:text-rose-pink transition">Layanan</a>
+                    <a href="#galeri" class="hover:text-rose-pink transition">Galeri (12)</a>
+                    <a href="#testimoni" class="hover:text-rose-pink transition">Testimoni</a>
+                    <a href="#kontak" class="hover:text-rose-pink transition">Kontak</a>
+                </div>
+
+                <!-- Tombol Direct IG & WA (Desktop) -->
+                <div class="hidden md:flex items-center gap-3">
+                    <a href="#" data-ig-link target="_blank" rel="noopener noreferrer"
+                       class="w-10 h-10 rounded-full bg-soft-cream border border-soft-pink text-rose-pink flex items-center justify-center hover:bg-rose-pink hover:text-white transition shadow-sm"
+                       title="Kunjungi Instagram Kami">
+                        <i class="fa-brands fa-instagram text-lg"></i>
+                    </a>
+                    <a href="#" data-wa-link data-wa-text="Halo Blush & Gloss Studio! Saya mau tanya jadwal booking nih 💖" target="_blank" rel="noopener noreferrer"
+                       class="px-5 py-2.5 rounded-full bg-gradient-to-r from-rose-pink to-blush-pink text-white font-bold text-sm shadow-soft hover:shadow-lg hover:-translate-y-0.5 transition flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>Booking WA</span>
+                    </a>
+                </div>
+
+                <!-- Tombol Hamburger (Mobile) -->
+                <button id="mobile-menu-btn" class="md:hidden w-11 h-11 rounded-xl bg-soft-cream border border-soft-pink text-cocoa flex items-center justify-center focus:outline-none" aria-label="Buka Menu">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-lg border-t border-soft-pink/40 px-5 pt-3 pb-6 space-y-3 shadow-lg">
+            <a href="#promo" class="mobile-nav-link block py-2.5 px-3 rounded-xl font-semibold text-cocoa hover:bg-soft-cream hover:text-rose-pink">✨ Poster Promo</a>
+            <a href="#layanan" class="mobile-nav-link block py-2.5 px-3 rounded-xl font-semibold text-cocoa hover:bg-soft-cream hover:text-rose-pink">💅 Etalase Layanan</a>
+            <a href="#galeri" class="mobile-nav-link block py-2.5 px-3 rounded-xl font-semibold text-cocoa hover:bg-soft-cream hover:text-rose-pink">🎀 Galeri 12 Sampel</a>
+            <a href="#testimoni" class="mobile-nav-link block py-2.5 px-3 rounded-xl font-semibold text-cocoa hover:bg-soft-cream hover:text-rose-pink">💖 Testimoni</a>
+            <a href="#kontak" class="mobile-nav-link block py-2.5 px-3 rounded-xl font-semibold text-cocoa hover:bg-soft-cream hover:text-rose-pink">📍 Kontak & Jam Buka</a>
+            <div class="pt-3 flex gap-3 border-t border-soft-pink/40">
+                <a href="#" data-ig-link target="_blank" rel="noopener noreferrer" class="flex-1 py-3 rounded-full bg-soft-cream border border-soft-pink text-rose-pink font-bold text-center text-sm flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-instagram"></i> Instagram
+                </a>
+                <a href="#" data-wa-link data-wa-text="Halo D'Beauty Studio! Saya mau booking treatment 💖" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 rounded-full bg-rose-pink text-white font-bold text-center text-sm flex items-center justify-center gap-2 shadow-soft">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= HERO SECTION ================= -->
+    <header class="relative pt-10 pb-16 sm:pt-16 sm:pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+            <!-- Teks Hero -->
+            <div class="lg:col-span-7 text-center lg:text-left reveal">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-soft-pink text-rose-pink text-xs sm:text-sm font-bold shadow-sm mb-5">
+                    <span>🎀</span>
+                    <span>Pretty Nails, Dreamy Lashes & Self-Care</span>
+                </div>
+
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-cocoa leading-tight mb-5">
+                    Percantik Kuku & Bulu Matamu dengan Sentuhan
+                    <span class="italic text-rose-pink">Estetik & Elegan</span>
+                </h1>
+
+                <p class="text-cocoa-light text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+                    Selamat datang di <strong>D'Beauty Studio</strong>! Tempat perawatan kuku <em>custom</em> (Cat Eye Magnet, Oval, 3D Charms, Gel Polish), Eyelash Extension yang super ringan, hingga Lash Lift Keratin agar tampil makin percaya diri setiap hari.
+                </p>
+
+                <!-- Tombol CTA Utama -->
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                    <a href="#" data-wa-link data-wa-text="Halo D'Beauty Studio! Saya mau booking jadwal Nail Art / Lash nih ✨" target="_blank" rel="noopener noreferrer"
+                       class="w-full sm:w-auto px-8 py-4 rounded-full bg-gradient-to-r from-rose-pink to-blush-pink text-white font-bold text-base shadow-soft hover:shadow-xl hover:-translate-y-1 transition flex items-center justify-center gap-2.5">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <span>Booking via WhatsApp</span>
+                    </a>
+                    <a href="#" data-ig-link target="_blank" rel="noopener noreferrer"
+                       class="w-full sm:w-auto px-8 py-4 rounded-full bg-white border-2 border-soft-pink text-cocoa font-bold text-base hover:bg-soft-cream hover:border-rose-pink transition flex items-center justify-center gap-2.5">
+                        <i class="fa-brands fa-instagram text-xl text-rose-pink"></i>
+                        <span>Lihat Instagram</span>
+                    </a>
+                </div>
+
+                <!-- Mini Statistik Kepercayaan -->
+                <div class="mt-10 pt-6 border-t border-soft-pink/50 grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0">
+                    <div>
+                        <p class="font-serif text-2xl sm:text-3xl font-bold text-rose-pink">500+</p>
+                        <p class="text-xs sm:text-sm font-semibold text-cocoa-light">Happy Clients</p>
+                    </div>
+                    <div>
+                        <p class="font-serif text-2xl sm:text-3xl font-bold text-rose-pink">100%</p>
+                        <p class="text-xs sm:text-sm font-semibold text-cocoa-light">Alat Steril</p>
+                    </div>
+                    <div>
+                        <p class="font-serif text-2xl sm:text-3xl font-bold text-rose-pink">4.9★</p>
+                        <p class="text-xs sm:text-sm font-semibold text-cocoa-light">Rating Puas</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kartu Visual Hero -->
+            <div class="lg:col-span-5 relative reveal">
+                <div class="relative mx-auto max-w-md">
+                    <!-- Bingkai Estetik -->
+                    <div class="rounded-[2rem] p-3 bg-white/90 border-2 border-soft-pink shadow-card">
+                        <div class="relative rounded-[1.5rem] overflow-hidden aspect-[4/5] bg-soft-cream">
+                            <!-- GANTI 'hero-nail.jpg' dengan foto terbaik studio Anda jika sudah ada -->
+                            <img src="https://placehold.co/600x750/F8C8DC/4A353B?text=Blush+%26+Gloss+Studio%0ANail+Art+%26+Lash"
+                                 alt="Nail Art & Lash Showcase"
+                                 onerror="this.src='https://placehold.co/600x750/FDF2E9/4A353B?text=Nail+Art+Studio'"
+                                 class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-cocoa/40 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-5 left-5 right-5 bg-white/90 backdrop-blur-md rounded-2xl p-4 border border-soft-pink/60">
+                                <p class="text-xs font-bold uppercase tracking-wider text-rose-pink">Signature Treatment</p>
+                                <p class="font-serif text-lg font-bold text-cocoa">Pink Coquette & Velvet Cat Eye ✨</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Floating Badge 1 -->
+                    <div class="float-slow absolute -top-4 -left-3 sm:-left-6 bg-white px-4 py-2.5 rounded-2xl shadow-card border border-soft-pink flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-full bg-soft-pink/50 flex items-center justify-center text-rose-pink">🧲</span>
+                        <div class="text-left">
+                            <p class="text-xs font-bold text-cocoa leading-tight">Cat Eye Magnet</p>
+                            <p class="text-[11px] text-cocoa-light">Efek Kilau 3D</p>
+                        </div>
+                    </div>
+
+                    <!-- Floating Badge 2 -->
+                    <div class="float-delay absolute top-1/3 -right-3 sm:-right-6 bg-white px-4 py-2.5 rounded-2xl shadow-card border border-soft-pink flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-full bg-soft-cream flex items-center justify-center text-rose-pink">🌸</span>
+                        <div class="text-left">
+                            <p class="text-xs font-bold text-cocoa leading-tight">Lash Lift Keratin</p>
+                            <p class="text-[11px] text-cocoa-light">Lentik 6–8 Minggu</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= SECTION 1: SLIDER POSTER PROMO ================= -->
+    <section id="promo" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-rose-pink">Special Offers 🎀</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-cocoa mt-1">Poster Promo Bulan Ini</h2>
+            </div>
+            <!-- Tombol Navigasi Slider -->
+            <div class="flex items-center gap-2.5">
+                <button id="promo-prev" class="w-11 h-11 rounded-full bg-white border border-soft-pink text-cocoa hover:bg-rose-pink hover:text-white hover:border-rose-pink transition flex items-center justify-center shadow-sm" aria-label="Promo Sebelumnya">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button id="promo-next" class="w-11 h-11 rounded-full bg-white border border-soft-pink text-cocoa hover:bg-rose-pink hover:text-white hover:border-rose-pink transition flex items-center justify-center shadow-sm" aria-label="Promo Berikutnya">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Wadah Carousel -->
+        <div class="relative overflow-hidden rounded-[2rem] shadow-card border-2 border-white bg-white">
+            <div id="promo-track" class="promo-track">
+                <!-- Slide 1 -->
+                <div class="promo-slide p-6 sm:p-10 md:p-12 bg-gradient-to-br from-[#FFE4EE] via-[#FFF8F0] to-[#F8C8DC]">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                        <div class="md:col-span-7">
+                            <span class="inline-block px-3.5 py-1 rounded-full bg-rose-pink text-white text-xs font-bold uppercase tracking-wider mb-4">🔥 Best Seller Promo</span>
+                            <h3 class="font-serif text-3xl sm:text-4xl font-bold text-cocoa mb-3">Nail Art + Cat Eye Magnet Diskon 20%</h3>
+                            <p class="text-cocoa-light text-sm sm:text-base mb-6 leading-relaxed">
+                                Bebas pilih warna <em>velvet cat eye</em> yang berkilau saat terkena cahaya! Sudah termasuk <em>basic manicure</em> & vitamin kutikula biar kuku makin sehat.
+                            </p>
+                            <div class="flex flex-wrap items-center gap-4">
+                                <a href="#" data-wa-link data-wa-text="Halo kak! Saya mau klaim Promo Nail Art + Cat Eye Diskon 20% 💅✨" target="_blank" rel="noopener noreferrer"
+                                   class="px-6 py-3 rounded-full bg-rose-pink text-white font-bold text-sm shadow-soft hover:bg-cocoa transition inline-flex items-center gap-2">
+                                    <i class="fa-brands fa-whatsapp text-base"></i> Klaim Promo via WA
+                                </a>
+                                <span class="text-xs font-bold text-cocoa-light">Berlaku s/d akhir bulan</span>
+                            </div>
+                        </div>
+                        <div class="md:col-span-5 flex justify-center">
+                            <div class="w-full max-w-xs aspect-[4/3] rounded-3xl bg-white/85 border-2 border-dashed border-rose-pink/50 p-6 flex flex-col items-center justify-center text-center shadow-sm">
+                                <span class="text-5xl mb-2">💅✨</span>
+                                <p class="font-serif text-3xl font-bold text-rose-pink">DISKON 20%</p>
+                                <p class="text-xs font-bold text-cocoa mt-1 uppercase tracking-wider">Kode: CATEYE20</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="promo-slide p-6 sm:p-10 md:p-12 bg-gradient-to-br from-[#FDF2E9] via-[#FFFFFF] to-[#F8C8DC]/70">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                        <div class="md:col-span-7">
+                            <span class="inline-block px-3.5 py-1 rounded-full bg-cocoa text-white text-xs font-bold uppercase tracking-wider mb-4">💖 Paket Hemat Cantik</span>
+                            <h3 class="font-serif text-3xl sm:text-4xl font-bold text-cocoa mb-3">Bundling Nail Art + Lash Lift Keratin</h3>
+                            <p class="text-cocoa-light text-sm sm:text-base mb-6 leading-relaxed">
+                                Sekali datang langsung tampil paripurna! Kuku cantik dengan Gel Polish + Desain, ditambah bulu mata lentik natural dengan Keratin Treatment & Tint.
+                            </p>
+                            <div class="flex flex-wrap items-center gap-4">
+                                <a href="#" data-wa-link data-wa-text="Halo kak! Saya tertarik dengan Paket Bundling Nail Art + Lash Lift Keratin 💖" target="_blank" rel="noopener noreferrer"
+                                   class="px-6 py-3 rounded-full bg-rose-pink text-white font-bold text-sm shadow-soft hover:bg-cocoa transition inline-flex items-center gap-2">
+                                    <i class="fa-brands fa-whatsapp text-base"></i> Klaim Promo via WA
+                                </a>
+                                <span class="text-xs font-bold text-rose-pink">Hemat Rp 45.000!</span>
+                            </div>
+                        </div>
+                        <div class="md:col-span-5 flex justify-center">
+                            <div class="w-full max-w-xs aspect-[4/3] rounded-3xl bg-white/85 border-2 border-dashed border-rose-gold/60 p-6 flex flex-col items-center justify-center text-center shadow-sm">
+                                <span class="text-5xl mb-2">🌸🎀</span>
+                                <p class="font-serif text-2xl font-bold text-cocoa">COMBO GLOW</p>
+                                <p class="text-sm font-bold text-rose-pink mt-1">Mulai Rp 199.000</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="promo-slide p-6 sm:p-10 md:p-12 bg-gradient-to-br from-[#F8C8DC]/60 via-[#FFF8F0] to-[#FDF2E9]">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                        <div class="md:col-span-7">
+                            <span class="inline-block px-3.5 py-1 rounded-full bg-rose-pink text-white text-xs font-bold uppercase tracking-wider mb-4">👯‍♀️ Promo Bestie</span>
+                            <h3 class="font-serif text-3xl sm:text-4xl font-bold text-cocoa mb-3">Datang Berdua, Lebih Hemat 15%</h3>
+                            <p class="text-cocoa-light text-sm sm:text-base mb-6 leading-relaxed">
+                                Ajak sahabat, kakak, atau mama kamu untuk <em>me-time</em> bareng! Berlaku untuk semua layanan Nail Art, Eyelash Extension, maupun Lash Lift.
+                            </p>
+                            <div class="flex flex-wrap items-center gap-4">
+                                <a href="#" data-wa-link data-wa-text="Halo kak! Saya mau booking Promo Bestie datang berdua 👯‍♀️💖" target="_blank" rel="noopener noreferrer"
+                                   class="px-6 py-3 rounded-full bg-rose-pink text-white font-bold text-sm shadow-soft hover:bg-cocoa transition inline-flex items-center gap-2">
+                                    <i class="fa-brands fa-whatsapp text-base"></i> Klaim Promo via WA
+                                </a>
+                                <span class="text-xs font-bold text-cocoa-light">Wajib booking H-1</span>
+                            </div>
+                        </div>
+                        <div class="md:col-span-5 flex justify-center">
+                            <div class="w-full max-w-xs aspect-[4/3] rounded-3xl bg-white/85 border-2 border-dashed border-rose-pink/50 p-6 flex flex-col items-center justify-center text-center shadow-sm">
+                                <span class="text-5xl mb-2">👯‍♀️💕</span>
+                                <p class="font-serif text-3xl font-bold text-rose-pink">BESTIE 15%</p>
+                                <p class="text-xs font-bold text-cocoa mt-1 uppercase tracking-wider">Semua Treatment</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 4 -->
+                <div class="promo-slide p-6 sm:p-10 md:p-12 bg-gradient-to-br from-[#FFF8F0] via-[#FFEBF2] to-[#F8C8DC]/80">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                        <div class="md:col-span-7">
+                            <span class="inline-block px-3.5 py-1 rounded-full bg-cocoa text-white text-xs font-bold uppercase tracking-wider mb-4">🎁 Member Baru</span>
+                            <h3 class="font-serif text-3xl sm:text-4xl font-bold text-cocoa mb-3">Free Nail Removal & 2D Charms Lucu</h3>
+                            <p class="text-cocoa-light text-sm sm:text-base mb-6 leading-relaxed">
+                                Khusus kunjungan pertama kamu! Dapatkan gratis <em>remove gel</em> lama atau bonus 2 <em>charms</em> pita/mutiara cantik untuk setiap pengerjaan Nail Art.
+                            </p>
+                            <div class="flex flex-wrap items-center gap-4">
+                                <a href="#" data-wa-link data-wa-text="Halo kak! Saya pelanggan baru, mau klaim Free Nail Removal / Charms 🎁" target="_blank" rel="noopener noreferrer"
+                                   class="px-6 py-3 rounded-full bg-rose-pink text-white font-bold text-sm shadow-soft hover:bg-cocoa transition inline-flex items-center gap-2">
+                                    <i class="fa-brands fa-whatsapp text-base"></i> Klaim Promo via WA
+                                </a>
+                                <span class="text-xs font-bold text-cocoa-light">Cukup follow IG kami</span>
+                            </div>
+                        </div>
+                        <div class="md:col-span-5 flex justify-center">
+                            <div class="w-full max-w-xs aspect-[4/3] rounded-3xl bg-white/85 border-2 border-dashed border-rose-pink/50 p-6 flex flex-col items-center justify-center text-center shadow-sm">
+                                <span class="text-5xl mb-2">🎁💎</span>
+                                <p class="font-serif text-2xl font-bold text-rose-pink">FREE BONUS</p>
+                                <p class="text-xs font-bold text-cocoa mt-1 uppercase tracking-wider">New Client Special</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Indikator Titik (Dots) -->
+            <div id="promo-dots" class="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-white/80 backdrop-blur-sm px-3 py-1.5 rounded-full border border-soft-pink/50">
+                <!-- Diisi otomatis oleh JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SECTION 2: ETALASE LAYANAN ================= -->
+    <section id="layanan" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+            <span class="text-xs font-bold uppercase tracking-widest text-rose-pink">Our Services 💅</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-cocoa mt-1 mb-3">Etalase Layanan Cantik Kami</h2>
+            <p class="text-cocoa-light text-sm sm:text-base">Pilih perawatan favoritmu! Semua pengerjaan menggunakan bahan premium yang aman untuk kuku dan bulu mata asli.</p>
+        </div>
+
+        <!-- Tab Interaktif Layanan -->
+        <div class="flex flex-wrap justify-center gap-3 mb-10">
+            <button class="service-tab active px-6 py-3 rounded-full font-bold text-sm transition shadow-sm bg-rose-pink text-white" data-target="tab-nailart">
+                💅 Nail Art & Care
+            </button>
+            <button class="service-tab px-6 py-3 rounded-full font-bold text-sm transition shadow-sm bg-white text-cocoa border border-soft-pink hover:bg-soft-cream" data-target="tab-eyelash">
+                👁️ Eyelash Extension
+            </button>
+            <button class="service-tab px-6 py-3 rounded-full font-bold text-sm transition shadow-sm bg-white text-cocoa border border-soft-pink hover:bg-soft-cream" data-target="tab-lashlift">
+                ✨ Lash Lift & Tint
+            </button>
+        </div>
+
+        <!-- KONTEN TAB 1: NAIL ART (LENGKAP) -->
+        <div id="tab-nailart" class="service-panel space-y-8">
+            <!-- Sub-bagian: Pilihan Bentuk Kuku (Nail Shapes) -->
+            <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-6 sm:p-8 border border-soft-pink/60 shadow-card">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h3 class="font-serif text-2xl font-bold text-cocoa">Pilihan Bentuk Kuku (Nail Shapes)</h3>
+                        <p class="text-sm text-cocoa-light">Bisa disesuaikan dengan bentuk jari kamu agar tampak makin jenjang & manis.</p>
+                    </div>
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-1.5 rounded-full bg-soft-cream text-rose-pink border border-soft-pink self-start">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Free Konsultasi Bentuk
+                    </span>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4">
+                    <div class="p-4 rounded-2xl bg-warm-cream border border-soft-pink/50 text-center hover:-translate-y-1 transition">
+                        <span class="text-2xl block mb-1">🥚</span>
+                        <h4 class="font-bold text-cocoa text-sm">Oval</h4>
+                        <p class="text-xs text-cocoa-light mt-1">Klasik, feminin & bikin jari terlihat lembut.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-warm-cream border border-soft-pink/50 text-center hover:-translate-y-1 transition">
+                        <span class="text-2xl block mb-1">🌰</span>
+                        <h4 class="font-bold text-cocoa text-sm">Almond</h4>
+                        <p class="text-xs text-cocoa-light mt-1">Ramping & elegan, favorit untuk desain estetik.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-warm-cream border border-soft-pink/50 text-center hover:-translate-y-1 transition">
+                        <span class="text-2xl block mb-1">🩰</span>
+                        <h4 class="font-bold text-cocoa text-sm">Coffin / Ballerina</h4>
+                        <p class="text-xs text-cocoa-light mt-1">Ujung rata meruncing, super trendy & bold.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-warm-cream border border-soft-pink/50 text-center hover:-translate-y-1 transition">
+                        <span class="text-2xl block mb-1">▫️</span>
+                        <h4 class="font-bold text-cocoa text-sm">Square</h4>
+                        <p class="text-xs text-cocoa-light mt-1">Rapi, modern & cocok untuk French Tip.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-warm-cream border border-soft-pink/50 text-center hover:-translate-y-1 transition col-span-2 sm:col-span-1">
+                        <span class="text-2xl block mb-1">💎</span>
+                        <h4 class="font-bold text-cocoa text-sm">Stiletto</h4>
+                        <p class="text-xs text-cocoa-light mt-1">Runcing dramatis, cocok untuk acara spesial.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sub-bagian: Teknik & Desain Nail Art -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Card 1: Cat Eye Magnet -->
+                <div class="bg-white rounded-3xl p-6 border border-soft-pink/60 shadow-card hover:shadow-soft hover:-translate-y-1 transition flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-soft-pink/40 flex items-center justify-center text-2xl mb-4">🧲</div>
+                        <h4 class="font-serif text-xl font-bold text-cocoa mb-2">Cat Eye (Efek Magnet 3D)</h4>
+                        <p class="text-sm text-cocoa-light leading-relaxed mb-4">
+                            Kutek gel dengan partikel magnetik halus yang dibentuk menggunakan magnet khusus, menghasilkan efek kilau 3D seperti beludru (<em>velvet</em>) atau galaksi yang berpendar saat jari bergerak.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-soft-pink/40 flex items-center justify-between">
+                        <span class="text-sm font-bold text-rose-pink">Mulai Rp 95.000</span>
+                        <a href="#" data-wa-link data-wa-text="Halo kak! Saya mau tanya & booking Nail Art Cat Eye Magnet 🧲✨" target="_blank" rel="noopener noreferrer"
+                           class="text-xs font-bold px-4 py-2 rounded-full bg-soft-cream text-cocoa hover:bg-rose-pink hover:text-white transition">Tanya WA &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- Card 2: Custom Hand-Painted & Coquette -->
+                <div class="bg-white rounded-3xl p-6 border border-soft-pink/60 shadow-card hover:shadow-soft hover:-translate-y-1 transition flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-soft-pink/40 flex items-center justify-center text-2xl mb-4">🎀</div>
+                        <h4 class="font-serif text-xl font-bold text-cocoa mb-2">Custom Design & 3D Charms</h4>
+                        <p class="text-sm text-cocoa-light leading-relaxed mb-4">
+                            Lukis tangan (<em>hand-painted</em>) karakter lucu, bunga floral, pita <em>coquette</em>, hingga tambahan aksesoris 3D seperti mutiara, pita timbul, dan permata kecil sesuai referensi kamu!
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-soft-pink/40 flex items-center justify-between">
+                        <span class="text-sm font-bold text-rose-pink">Mulai Rp 120.000</span>
+                        <a href="#" data-wa-link data-wa-text="Halo kak! Saya mau tanya & booking Custom Nail Art / 3D Charms 🎀" target="_blank" rel="noopener noreferrer"
+                           class="text-xs font-bold px-4 py-2 rounded-full bg-soft-cream text-cocoa hover:bg-rose-pink hover:text-white transition">Tanya WA &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- Card 3: Chrome, Ombre & French Tip -->
+                <div class="bg-white rounded-3xl p-6 border border-soft-pink/60 shadow-card hover:shadow-soft hover:-translate-y-1 transition flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-soft-pink/40 flex items-center justify-center text-2xl mb-4">✨</div>
+                        <h4 class="font-serif text-xl font-bold text-cocoa mb-2">Chrome, Blush & French Tip</h4>
+                        <p class="text-sm text-cocoa-light leading-relaxed mb-4">
+                            Pilihan tampilan <em>clean girl aesthetic</em>: <em>Glazed Donut Chrome</em> yang mengkilap, <em>Ombre / Blush Nails</em> bernuansa merona di tengah kuku, atau <em>French Tip</em> yang rapi dan manis.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-soft-pink/40 flex items-center justify-between">
+                        <span class="text-sm font-bold text-rose-pink">Mulai Rp 105.000</span>
+                        <a href="#" data-wa-link data-wa-text="Halo kak! Saya mau tanya & booking Chrome / Blush / French Tip Nails ✨" target="_blank" rel="noopener noreferrer"
+                           class="text-xs font-bold px-4 py-2 rounded-full bg-soft-cream text-cocoa hover:bg-rose-pink hover:text-white transition">Tanya WA &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- Card 4: Gel Polish & Nail Extension -->
+                <div class="bg-white rounded-3xl p-6 border border-soft-pink/60 shadow-card hover:shadow-soft hover:-translate-y-1 transition flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-soft-pink/40 flex items-center justify-center text-2xl mb-4">💅</div>
+                        <h4 class="font-serif text-xl font-bold text-cocoa mb-2">Gel Polish & Nail Extension</h4>
+                        <p class="text-sm text-cocoa-light leading-relaxed mb-4">
+                            Kutek gel polos tahan lama 3–4 minggu tanpa mudah terkelupas. Kuku pendek? Tenang, tersedia <strong>Soft Gel / Tip Extension</strong> yang ringan dan kuat untuk memanjangkan kuku.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-soft-pink/40 flex items-center justify-between">
+                        <span class="text-sm font-bold text-rose-pink">Mulai Rp 75.000</span>
+                        <a href="#" data-wa-link data-wa-text="Halo kak! Saya mau tanya & booking Gel Polish / Nail Extension 💅" target="_blank" rel="noopener noreferrer"
+                           class="text-xs font-bold px-4 py-2 rounded-full bg-soft-cream text-cocoa hover:bg-rose-pink hover:text-white transition">Tanya WA &rarr;</a>
+                    </div>
+                </div>
+
+                <!-- Card 5: Manicure & Nail Care -->
+                <div class="bg-white rounded-3xl p-6 border border-soft-pink/60 shadow-card hover:shadow-soft hover:-translate-y-1 transition flex flex-col justify-between md:col-span-2">
+                    <div class="flex flex-col sm:flex-row gap-5 items-start">
+                        <div class="w-12 h-12 shrink-0 rounded-2xl bg-soft-pink/40 flex items-center justify-center text-2xl">🧼</div>
+                        <div>
+                            <h4 class="font-serif text-xl font-bold text-cocoa mb-2">Russian Manicure, Nail Care & Safe Removal</h4>
+                            <p class="text-sm text-cocoa-light leading-relaxed mb-4">
+                                Perawatan pembersihan kutikula secara teliti, pembentukan kuku, <em>vitamin oil</em>, serta pelepasan kutek gel lama secara lembut tanpa merusak lapisan kuku asli kamu.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="pt-4 border-t border-soft-pink/40 flex items-center justify-between">
+                        <span class="text-sm font-bold text-rose-pink">Mulai Rp 45.000</span>
+                        <a href="#" data-wa-link data-wa-text="Halo kak! Saya mau tanya & booking Manicure / Nail Care 🧼" target="_blank" rel="noopener noreferrer"
+                           class="text-xs font-bold px-4 py-2 rounded-full bg-soft-cream text-cocoa hover:bg-rose-pink hover:text-white transition">Tanya WA &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- KONTEN TAB 2: EYELASH EXTENSION -->
+        <div id="tab-eyelash" class="service-panel hidden">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-3xl p-7 border border-soft-pink/60 shadow-card hover:-translate-y-1 transition flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-soft-cream text-rose-pink text-xs font-bold mb-3">Natural Look</span>
+                        <h4 class="font-serif text-2xl font-bold text-cocoa mb-2">Classic Natural</h4>
+                        <p class="text-sm text-cocoa-light leading-relaxed mb-4">
+                            Pemasangan 1 helai bulu mata premium pada 1 helai bulu mata asli. Hasilnya super ringan, tidak mengganjal, seperti memakai maskara tipis setiap hari.
+                        </p>
+                        <ul class="text-xs text-cocoa-light space-y-1.5 mb-5">
+                            <li>✓ Pilihan Mapping: Natural / Doll Eye / Cat Eye</li>
+                            <li>✓ Lem sensitif & tidak perih di mata</li>
+                        </ul>
+                    </div>
+                    <div class="pt-4 border-t border-soft-pink/40 flex items-center justify-between">
+                        <span class="text-sm font-bold text-rose-pink">Mulai Rp 135.000</span>
+                        <a href="#" data-wa-link data-wa-text="Halo kak! Saya mau booking Eyelash Extension Classic Natural 👁️" target="_blank" rel="noopener noreferrer"
+                           class="text-xs font-bold px-4 py-2 rounded-full bg-rose-pink text-white hover:bg-cocoa transition">Booking WA</a>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl p-7 border-2 border-rose-pink/60 shadow-soft hover:-translate-y-1 transition flex flex-col justify-between relative">
+                    <span class="absolute -top-3 right-6 px-3 py-1 rounded-full bg-rose-pink text-white text-[11px] font-bold uppercase">Favorit!</span>
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-soft-pink/40 text-rose-pink text-xs font-bold mb-3">Trendy & Cute</span>
+                        <h4 class="font-serif text-2xl font-bold text-cocoa mb-2">Wispy / Douyin / Anime</h4>
+                        <p class="text-sm text-cocoa-light leading-relaxed mb-4">
+                            Gaya bulu mata ber-<em>spike</em> lembut ala Korean & Douyin look! Membuat mata terlihat lebih besar, manis, dan fotogenik tanpa terasa berat.
+                        </p>
+                        <ul class="text-xs text-cocoa-light space-y-1.5 mb-5">
+                            <li>✓ Efek mata boneka yang segar & lucu</li>
+                            <li>✓ Free konsultasi panjang & kelentikan</li>
+                        </ul>
+                    </div>
+                    <div class="pt-4 border-t border-soft-pink/40 flex items-center justify-between">
+                        <span class="text-sm font-bold text-rose-pink">Mulai Rp 165.000</span>
+                        <a href="#" data-wa-link data-wa-text="Halo kak! Saya mau booking Eyelash Wispy / Douyin / Anime ✨" target="_blank" rel="noopener noreferrer"
+                           class="text-xs font-bold px-4 py-2 rounded-full bg-rose-pink text-white hover:bg-cocoa transition">Booking WA</a>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl p-7 border border-soft-pink/60 shadow-card hover:-translate-y-1 transition flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-soft-cream text-rose-pink text-xs font-bold mb-3">Fluffy & Glam</span>
+                        <h4 class="font-serif text-2xl font-bold text-cocoa mb-2">Soft Volume</h4>
+                        <p class="text-sm text-cocoa-light leading-relaxed mb-4">
+                            Memberikan efek bulu mata lebih penuh, <em>fluffy</em>, dan berdimensi. Cocok untuk kamu yang suka tampilan glamor atau sedang persiapan acara spesial.
+                        </p>
+                        <ul class="text-xs text-cocoa-light space-y-1.5 mb-5">
+                            <li>✓ Helai ultra-halus & tetap nyaman</li>
+                            <li>✓ Tahan 4–6 minggu dengan perawatan tepat</li>
+                        </ul>
+                    </div>
+                    <div class="pt-4 border-t border-soft-pink/40 flex items-center justify-between">
+                        <span class="text-sm font-bold text-rose-pink">Mulai Rp 185.000</span>
+                        <a href="#" data-wa-link data-wa-text="Halo kak! Saya mau booking Eyelash Soft Volume 💖" target="_blank" rel="noopener noreferrer"
+                           class="text-xs font-bold px-4 py-2 rounded-full bg-rose-pink text-white hover:bg-cocoa transition">Booking WA</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- KONTEN TAB 3: LASH LIFT & TINT -->
+        <div id="tab-lashlift" class="service-panel hidden">
+            <div class="bg-white rounded-[2rem] p-7 sm:p-10 border border-soft-pink/60 shadow-card grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-soft-pink/40 text-rose-pink text-xs font-bold uppercase tracking-wider mb-3">No Extension Needed ✨</span>
+                    <h3 class="font-serif text-3xl font-bold text-cocoa mb-4">Keratin Lash Lift & Black Tint</h3>
+                    <p class="text-cocoa-light text-sm sm:text-base leading-relaxed mb-6">
+                        Ingin bulu mata lentik alami tanpa sambungan? <strong>Lash Lift</strong> mengangkat dan melentikkan bulu mata asli kamu langsung dari akarnya! Dilengkapi <strong>Keratin Treatment</strong> untuk menutrisi agar tetap sehat dan <strong>Black Tint</strong> supaya tampak lebih hitam bervolume.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-7 text-sm text-cocoa font-medium">
+                        <div class="flex items-center gap-2"><span class="text-rose-pink">✔</span> Tahan lama 6 – 8 minggu</div>
+                        <div class="flex items-center gap-2"><span class="text-rose-pink">✔</span> Bebas kucek mata & wudhu friendly</div>
+                        <div class="flex items-center gap-2"><span class="text-rose-pink">✔</span> Mengandung serum Keratin asli</div>
+                        <div class="flex items-center gap-2"><span class="text-rose-pink">✔</span> Proses nyaman hanya ±45 menit</div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-4">
+                        <span class="font-serif text-2xl font-bold text-rose-pink">Mulai Rp 125.000</span>
+                        <a href="#" data-wa-link data-wa-text="Halo kak! Saya mau booking Keratin Lash Lift & Tint 🌸" target="_blank" rel="noopener noreferrer"
+                           class="px-7 py-3.5 rounded-full bg-gradient-to-r from-rose-pink to-blush-pink text-white font-bold text-sm shadow-soft hover:-translate-y-0.5 transition inline-flex items-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-base"></i> Booking Lash Lift via WA
+                        </a>
+                    </div>
+                </div>
+                <div class="lg:col-span-5">
+                    <div class="rounded-3xl bg-gradient-to-br from-warm-cream to-soft-pink/40 p-6 border border-soft-pink text-center">
+                        <span class="text-6xl block mb-3">🌸</span>
+                        <h4 class="font-serif text-xl font-bold text-cocoa mb-2">Bangun Tidur Langsung Lentik!</h4>
+                        <p class="text-xs sm:text-sm text-cocoa-light">Tidak perlu repot menjepit bulu mata setiap pagi. Aman untuk bulu mata pendek maupun lurus.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SECTION 3: GALERI 12 FOTO SAMPEL ================= -->
+    <section id="galeri" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+            <span class="text-xs font-bold uppercase tracking-widest text-rose-pink">Lookbook & Portfolio 🎀</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-cocoa mt-1 mb-3">Galeri 12 Sampel Desain</h2>
+            <p class="text-cocoa-light text-sm sm:text-base">Klik salah satu foto di bawah untuk melihat detail desain & langsung pesan model yang sama via WhatsApp!</p>
+        </div>
+
+        <!-- Filter Kategori Galeri -->
+        <div class="flex flex-wrap justify-center gap-2.5 mb-10" id="gallery-filters">
+            <button class="filter-btn active px-5 py-2 rounded-full text-xs sm:text-sm font-bold bg-rose-pink text-white shadow-sm transition" data-filter="all">Semua (12)</button>
+            <button class="filter-btn px-5 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-cocoa border border-soft-pink hover:bg-soft-cream transition" data-filter="nailart">Nail Art</button>
+            <button class="filter-btn px-5 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-cocoa border border-soft-pink hover:bg-soft-cream transition" data-filter="cateye">Cat Eye & 3D</button>
+            <button class="filter-btn px-5 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-cocoa border border-soft-pink hover:bg-soft-cream transition" data-filter="eyelash">Eyelash</button>
+            <button class="filter-btn px-5 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-cocoa border border-soft-pink hover:bg-soft-cream transition" data-filter="lashlift">Lash Lift</button>
+        </div>
+
+        <!-- Grid 12 Foto Sampel (Diisi otomatis dari JavaScript agar mudah diganti fotonya) -->
+        <div id="gallery-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+            <!-- 12 Kartu Sampel akan dirender di sini -->
+        </div>
+    </section>
+
+    <!-- ================= SECTION 4: TESTIMONI PELANGGAN (DENGAN FOTO) ================= -->
+    <section id="testimoni" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto reveal">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="text-xs font-bold uppercase tracking-widest text-rose-pink">Love Notes 💖</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-cocoa mt-1 mb-3">Kata Mereka yang Sudah Cantik</h2>
+            <p class="text-cocoa-light text-sm sm:text-base">Kepuasan dan senyum pelanggan adalah kebahagiaan terbesar kami.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Testimoni 1 -->
+            <div class="bg-white/95 rounded-3xl p-6 border border-soft-pink/60 shadow-card flex flex-col justify-between">
+                <div>
+                    <!-- Foto Hasil Testimoni -->
+                    <div class="rounded-2xl overflow-hidden aspect-[16/10] mb-4 bg-soft-cream border border-soft-pink/40">
+                        <!-- GANTI dengan foto testimoni asli, misal: testi1.jpg -->
+                        <img src="https://placehold.co/500x320/F8C8DC/4A353B?text=Foto+Testimoni+1%0APink+Cat+Eye+Oval"
+                             alt="Testimoni Pelanggan 1"
+                             class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex items-center gap-1 text-amber-400 text-sm mb-2">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-sm text-cocoa-light italic leading-relaxed mb-5">
+                        "Suka banget sama hasil Cat Eye magnetnya! Bentuk kuku ovalnya rapi banget, kutikula bersih, dan tempatnya wangi plus nyaman. Pasti balik lagi bulan depan!"
+                    </p>
+                </div>
+                <div class="flex items-center gap-3 pt-4 border-t border-soft-pink/40">
+                    <div class="w-10 h-10 rounded-full bg-soft-pink flex items-center justify-center font-bold text-cocoa text-sm">AD</div>
+                    <div>
+                        <p class="font-bold text-sm text-cocoa">Aulia D.</p>
+                        <p class="text-xs text-rose-pink font-semibold">Nail Art Cat Eye Oval</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testimoni 2 -->
+            <div class="bg-white/95 rounded-3xl p-6 border border-soft-pink/60 shadow-card flex flex-col justify-between">
+                <div>
+                    <div class="rounded-2xl overflow-hidden aspect-[16/10] mb-4 bg-soft-cream border border-soft-pink/40">
+                        <!-- GANTI dengan foto testimoni asli, misal: testi2.jpg -->
+                        <img src="https://placehold.co/500x320/FDF2E9/4A353B?text=Foto+Testimoni+2%0AWispy+Anime+Eyelash"
+                             alt="Testimoni Pelanggan 2"
+                             class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex items-center gap-1 text-amber-400 text-sm mb-2">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-sm text-cocoa-light italic leading-relaxed mb-5">
+                        "Baru pertama kali coba Wispy Eyelash di sini dan beneran seringan itu! Nggak perih sama sekali waktu pengerjaan, hasilnya bikin mata kelihatan segar banget."
+                    </p>
+                </div>
+                <div class="flex items-center gap-3 pt-4 border-t border-soft-pink/40">
+                    <div class="w-10 h-10 rounded-full bg-blush-pink/60 flex items-center justify-center font-bold text-cocoa text-sm">NR</div>
+                    <div>
+                        <p class="font-bold text-sm text-cocoa">Nadia R.</p>
+                        <p class="text-xs text-rose-pink font-semibold">Wispy / Douyin Eyelash</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testimoni 3 -->
+            <div class="bg-white/95 rounded-3xl p-6 border border-soft-pink/60 shadow-card flex flex-col justify-between md:col-span-2 lg:col-span-1">
+                <div>
+                    <div class="rounded-2xl overflow-hidden aspect-[16/10] mb-4 bg-soft-cream border border-soft-pink/40">
+                        <!-- GANTI dengan foto testimoni asli, misal: testi3.jpg -->
+                        <img src="https://placehold.co/500x320/FFE4EE/4A353B?text=Foto+Testimoni+3%0ALash+Lift+Keratin"
+                             alt="Testimoni Pelanggan 3"
+                             class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex items-center gap-1 text-amber-400 text-sm mb-2">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-sm text-cocoa-light italic leading-relaxed mb-5">
+                        "Lash Lift Keratinnya awet banget udah hampir 2 bulan masih lentik natural! Plus kemarin sekalian ambil paket bundling Nail Art, hemat dan memuaskan."
+                    </p>
+                </div>
+                <div class="flex items-center gap-3 pt-4 border-t border-soft-pink/40">
+                    <div class="w-10 h-10 rounded-full bg-soft-cream border border-soft-pink flex items-center justify-center font-bold text-cocoa text-sm">SP</div>
+                    <div>
+                        <p class="font-bold text-sm text-cocoa">Salsabila P.</p>
+                        <p class="text-xs text-rose-pink font-semibold">Lash Lift & Tint</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= SECTION 5: KONTAK & DIRECT SOCIAL LINKS ================= -->
+    <section id="kontak" class="py-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto reveal">
+        <div class="rounded-[2.5rem] bg-gradient-to-br from-white via-warm-cream to-soft-pink/50 border-2 border-soft-pink p-8 sm:p-12 text-center shadow-card">
+            <span class="text-3xl block mb-3">💌</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-cocoa mb-3">Siap Tampil Makin Cantik?</h2>
+            <p class="text-cocoa-light text-sm sm:text-base max-w-xl mx-auto mb-8">
+                Yuk amankan slot kamu sekarang! Bisa kirim referensi desain kuku impianmu langsung lewat WhatsApp atau intip update terbaru di Instagram kami.
+            </p>
+
+            <!-- Tombol Direct WhatsApp & Instagram -->
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4 mb-10">
+                <a href="#" data-wa-link data-wa-text="Halo D'Beauty Studio! Saya mau booking slot treatment 💖" target="_blank" rel="noopener noreferrer"
+                   class="w-full sm:w-auto px-8 py-4 rounded-full bg-gradient-to-r from-rose-pink to-blush-pink text-white font-bold text-base shadow-soft hover:shadow-xl hover:-translate-y-1 transition flex items-center justify-center gap-2.5">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                    <span>Chat WhatsApp Sekarang</span>
+                </a>
+                <a href="#" data-ig-link target="_blank" rel="noopener noreferrer"
+                   class="w-full sm:w-auto px-8 py-4 rounded-full bg-white border-2 border-soft-pink text-cocoa font-bold text-base hover:border-rose-pink hover:text-rose-pink transition flex items-center justify-center gap-2.5">
+                    <i class="fa-brands fa-instagram text-xl text-rose-pink"></i>
+                    <span>Follow Instagram Kami</span>
+                </a>
+            </div>
+
+            <!-- Info Jam Buka & Lokasi -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto pt-6 border-t border-soft-pink/50 text-sm">
+                <div class="bg-white/80 rounded-2xl p-4 border border-soft-pink/40">
+                    <p class="font-bold text-cocoa mb-1"><i class="fa-regular fa-clock text-rose-pink mr-1.5"></i> Jam Operasional</p>
+                    <p class="text-cocoa-light">Selasa – Minggu: 10.00 – 20.00 WIB</p>
+                    <p class="text-xs text-rose-pink font-semibold mt-0.5">(Senin: By Appointment)</p>
+                </div>
+                <div class="bg-white/80 rounded-2xl p-4 border border-soft-pink/40">
+                    <p class="font-bold text-cocoa mb-1"><i class="fa-solid fa-location-dot text-rose-pink mr-1.5"></i> Lokasi Studio</p>
+                    <p class="text-cocoa-light">Batam Center, Kepulauan Riau</p>
+                    <p class="text-xs text-cocoa-light mt-0.5">(Alamat lengkap dikirim saat booking)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="py-8 text-center text-xs sm:text-sm text-cocoa-light border-t border-soft-pink/40 bg-white/60 backdrop-blur-sm">
+        <p class="font-semibold text-cocoa">&copy; 2026 D'Beauty Studio. Made with 💖</p>
+    </footer>
+
+    <!-- ================= FLOATING QUICK-ACTION BUTTONS (POJOK KANAN BAWAH) ================= -->
+    <div class="fixed bottom-5 right-5 z-40 flex flex-col gap-3">
+        <a href="#" data-ig-link target="_blank" rel="noopener noreferrer"
+           class="w-12 h-12 rounded-full bg-white border-2 border-soft-pink text-rose-pink shadow-card flex items-center justify-center hover:scale-110 transition"
+           title="Instagram Kami" aria-label="Instagram">
+            <i class="fa-brands fa-instagram text-xl"></i>
+        </a>
+        <a href="#" data-wa-link data-wa-text="Halo D'Beauty Studio! Saya mau tanya-tanya nih 💖" target="_blank" rel="noopener noreferrer"
+           class="w-14 h-14 rounded-full bg-gradient-to-br from-rose-pink to-blush-pink text-white shadow-soft flex items-center justify-center hover:scale-110 transition animate-bounce"
+           title="Booking via WhatsApp" aria-label="WhatsApp">
+            <i class="fa-brands fa-whatsapp text-2xl"></i>
+        </a>
+    </div>
+
+    <!-- ================= LIGHTBOX MODAL UNTUK DETAIL 12 FOTO SAMPEL ================= -->
+    <div id="gallery-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-cocoa/60 backdrop-blur-sm">
+        <div class="bg-white rounded-[2rem] max-w-lg w-full overflow-hidden shadow-2xl border-2 border-soft-pink relative animate-[fadeIn_0.25s_ease]">
+            <button id="close-modal" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/90 text-cocoa hover:bg-rose-pink hover:text-white transition flex items-center justify-center shadow-md" aria-label="Tutup">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <div class="aspect-square w-full bg-soft-cream overflow-hidden">
+                <img id="modal-image" src="" alt="Detail Desain" class="w-full h-full object-cover">
+            </div>
+
+            <div class="p-6">
+                <span id="modal-category" class="inline-block px-3 py-1 rounded-full bg-soft-pink/40 text-rose-pink text-xs font-bold uppercase tracking-wider mb-2">Kategori</span>
+                <h3 id="modal-title" class="font-serif text-2xl font-bold text-cocoa mb-2">Judul Desain</h3>
+                <p id="modal-desc" class="text-sm text-cocoa-light leading-relaxed mb-6">Deskripsi desain.</p>
+
+                <a id="modal-wa-btn" href="#" target="_blank" rel="noopener noreferrer"
+                   class="w-full py-3.5 rounded-full bg-gradient-to-r from-rose-pink to-blush-pink text-white font-bold text-sm shadow-soft hover:shadow-lg transition flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>Pesan Desain Ini via WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= JAVASCRIPT ================= -->
+    <script>
+        /* =========================================================================
+           PENGATURAN KONTAK STUDIO (UBAH DI SINI SESUAI NOMOR & IG ANDA)
+        ========================================================================= */
+        const STUDIO_CONFIG = {
+            // Masukkan nomor WhatsApp diawali kode negara (62) tanpa tanda + atau spasi
+            whatsappNumber: atob("NjI4OTY3MjI2MTQxMw=="),
+            // Masukkan username Instagram tanpa tanda @
+            instagramUsername: "blushandgloss.studio"
+        };
+
+        /* =========================================================================
+           DATA 12 FOTO SAMPEL GALERI
+           Cara ganti foto: Ubah nilai 'image' menjadi nama file foto lokal Anda,
+           contoh: image: "sample1.jpg" (pastikan file ada di folder yang sama).
+        ========================================================================= */
+        const GALLERY_SAMPLES = [
+            {
+                id: 1,
+                title: "Pink Coquette Oval",
+                category: "nailart",
+                categoryLabel: "Nail Art",
+                desc: "Desain kuku bentuk Oval dengan warna soft pink susu, aksen pita coquette manis, dan kilau glossy.",
+                image: "https://placehold.co/600x600/F8C8DC/4A353B?text=Sampel+1%0APink+Coquette+Oval"
+            },
+            {
+                id: 2,
+                title: "Velvet Cat Eye Magnet",
+                category: "cateye",
+                categoryLabel: "Cat Eye & 3D",
+                desc: "Efek magnet 3D bernuansa rose-pink beludru yang berkilau lembut saat terkena cahaya.",
+                image: "https://placehold.co/600x600/F4A6C1/FFFFFF?text=Sampel+2%0AVelvet+Cat+Eye"
+            },
+            {
+                id: 3,
+                title: "Blush Almond Pearl",
+                category: "nailart",
+                categoryLabel: "Nail Art",
+                desc: "Bentuk kuku Almond dengan teknik blush ombre merona di tengah dan hiasan mutiara mungil.",
+                image: "https://placehold.co/600x600/FDF2E9/4A353B?text=Sampel+3%0ABlush+Almond+Pearl"
+            },
+            {
+                id: 4,
+                title: "Glazed Donut Chrome",
+                category: "nailart",
+                categoryLabel: "Nail Art",
+                desc: "Tampilan clean girl aesthetic dengan efek chrome mutiara putih krem yang elegan.",
+                image: "https://placehold.co/600x600/FFF8F0/4A353B?text=Sampel+4%0AGlazed+Chrome"
+            },
+            {
+                id: 5,
+                title: "3D Ribbon & Crystal",
+                category: "cateye",
+                categoryLabel: "Cat Eye & 3D",
+                desc: "Perpaduan gel polish cream dengan charms pita 3D timbul dan permata kecil yang menggemaskan.",
+                image: "https://placehold.co/600x600/FFE4EE/4A353B?text=Sampel+5%0A3D+Ribbon+Charms"
+            },
+            {
+                id: 6,
+                title: "Galaxy Pink Cat Eye",
+                category: "cateye",
+                categoryLabel: "Cat Eye & 3D",
+                desc: "Teknik magnet diagonal membentuk garis cahaya galaksi dengan sentuhan shimmer pink.",
+                image: "https://placehold.co/600x600/E75480/FFFFFF?text=Sampel+6%0AGalaxy+Cat+Eye"
+            },
+            {
+                id: 7,
+                title: "Classic French Square",
+                category: "nailart",
+                categoryLabel: "Nail Art",
+                desc: "Kuku bentuk Square rapi dengan ujung French Tip putih bersih, cocok untuk daily maupun acara formal.",
+                image: "https://placehold.co/600x600/FFFFFF/4A353B?text=Sampel+7%0AFrench+Tip+Square"
+            },
+            {
+                id: 8,
+                title: "Floral Hand-Painted",
+                category: "nailart",
+                categoryLabel: "Nail Art",
+                desc: "Lukisan tangan bunga-bunga daisy mungil di atas warna dasar cream pastel yang hangat.",
+                image: "https://placehold.co/600x600/FDF2E9/E75480?text=Sampel+8%0AFloral+Hand-Painted"
+            },
+            {
+                id: 9,
+                title: "Wispy Douyin Eyelash",
+                category: "eyelash",
+                categoryLabel: "Eyelash",
+                desc: "Eyelash Extension gaya Douyin dengan spike halus yang membuat mata tampak lebih besar dan manis.",
+                image: "https://placehold.co/600x600/F8C8DC/4A353B?text=Sampel+9%0AWispy+Douyin+Lash"
+            },
+            {
+                id: 10,
+                title: "Classic Natural Eyelash",
+                category: "eyelash",
+                categoryLabel: "Eyelash",
+                desc: "Sambung bulu mata 1-on-1 super ringan untuk tampilan natural seperti memakai maskara tipis.",
+                image: "https://placehold.co/600x600/FFF8F0/4A353B?text=Sampel+10%0AClassic+Eyelash"
+            },
+            {
+                id: 11,
+                title: "Keratin Lash Lift & Tint",
+                category: "lashlift",
+                categoryLabel: "Lash Lift",
+                desc: "Melentikkan bulu mata asli dari akar dengan serum Keratin & Black Tint, tahan 6–8 minggu.",
+                image: "https://placehold.co/600x600/F4A6C1/4A353B?text=Sampel+11%0AKeratin+Lash+Lift"
+            },
+            {
+                id: 12,
+                title: "Natural Curl Lash Lift",
+                category: "lashlift",
+                categoryLabel: "Lash Lift",
+                desc: "Hasil lentik natural tanpa sambungan, aman untuk wudhu dan nyaman untuk aktivitas sehari-hari.",
+                image: "https://placehold.co/600x600/FFE4EE/4A353B?text=Sampel+12%0ANatural+Lash+Lift"
+            }
+        ];
+
+        // Fungsi pembantu membuat link WhatsApp
+        function createWhatsAppUrl(message) {
+            return `https://wa.me/${STUDIO_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            // 1. PASANG LINK WHATSAPP & INSTAGRAM OTOMATIS
+            document.querySelectorAll('[data-wa-link]').forEach(el => {
+                const msg = el.getAttribute('data-wa-text') || "D'Beauty Studio! Saya mau booking 💖";
+                el.href = createWhatsAppUrl(msg);
+            });
+
+            document.querySelectorAll('[data-ig-link]').forEach(el => {
+                el.href = `https://www.instagram.com/${STUDIO_CONFIG.instagramUsername}/`;
+            });
+
+            // 2. MENU MOBILE (HAMBURGER)
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileBtn && mobileMenu) {
+                mobileBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+                document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                    link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+                });
+            }
+
+            // 3. SLIDER POSTER PROMO (AUTO-PLAY & MANUAL)
+            const promoTrack = document.getElementById('promo-track');
+            const promoSlides = document.querySelectorAll('.promo-slide');
+            const promoDotsContainer = document.getElementById('promo-dots');
+            const prevBtn = document.getElementById('promo-prev');
+            const nextBtn = document.getElementById('promo-next');
+            let currentSlide = 0;
+            let promoInterval;
+
+            // Buat tombol titik indikator
+            promoSlides.forEach((_, idx) => {
+                const dot = document.createElement('button');
+                dot.className = `h-2.5 rounded-full transition-all ${idx === 0 ? 'w-7 bg-rose-pink' : 'w-2.5 bg-soft-pink'}`;
+                dot.setAttribute('aria-label', `Promo ${idx + 1}`);
+                dot.addEventListener('click', () => {
+                    goToSlide(idx);
+                    resetPromoAutoplay();
+                });
+                promoDotsContainer.appendChild(dot);
+            });
+
+            function goToSlide(index) {
+                currentSlide = (index + promoSlides.length) % promoSlides.length;
+                promoTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+                const dots = promoDotsContainer.querySelectorAll('button');
+                dots.forEach((d, i) => {
+                    d.className = `h-2.5 rounded-full transition-all ${i === currentSlide ? 'w-7 bg-rose-pink' : 'w-2.5 bg-soft-pink'}`;
+                });
+            }
+
+            function startPromoAutoplay() {
+                promoInterval = setInterval(() => goToSlide(currentSlide + 1), 5000);
+            }
+            function resetPromoAutoplay() {
+                clearInterval(promoInterval);
+                startPromoAutoplay();
+            }
+
+            prevBtn.addEventListener('click', () => { goToSlide(currentSlide - 1); resetPromoAutoplay(); });
+            nextBtn.addEventListener('click', () => { goToSlide(currentSlide + 1); resetPromoAutoplay(); });
+            startPromoAutoplay();
+
+            // 4. TAB INTERAKTIF ETALASE LAYANAN
+            const serviceTabs = document.querySelectorAll('.service-tab');
+            const servicePanels = document.querySelectorAll('.service-panel');
+
+            serviceTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const targetId = tab.getAttribute('data-target');
+
+                    // Reset gaya semua tab
+                    serviceTabs.forEach(t => {
+                        t.classList.remove('bg-rose-pink', 'text-white');
+                        t.classList.add('bg-white', 'text-cocoa', 'border', 'border-soft-pink');
+                    });
+                    // Aktifkan tab yang diklik
+                    tab.classList.remove('bg-white', 'text-cocoa', 'border', 'border-soft-pink');
+                    tab.classList.add('bg-rose-pink', 'text-white');
+
+                    // Tampilkan panel yang sesuai
+                    servicePanels.forEach(panel => {
+                        if (panel.id === targetId) {
+                            panel.classList.remove('hidden');
+                        } else {
+                            panel.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+
+            // 5. RENDER 12 FOTO SAMPEL GALERI & FILTER
+            const galleryGrid = document.getElementById('gallery-grid');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const modal = document.getElementById('gallery-modal');
+            const closeModalBtn = document.getElementById('close-modal');
+
+            function renderGallery(filter = 'all') {
+                galleryGrid.innerHTML = '';
+                const filtered = filter === 'all'
+                    ? GALLERY_SAMPLES
+                    : GALLERY_SAMPLES.filter(item => item.category === filter);
+
+                filtered.forEach(item => {
+                    const card = document.createElement('div');
+                    card.className = 'group bg-white rounded-3xl p-2.5 border border-soft-pink/60 shadow-card hover:shadow-soft hover:-translate-y-1.5 transition cursor-pointer flex flex-col';
+                    card.innerHTML = `
+                        <div class="relative rounded-2xl overflow-hidden aspect-square bg-soft-cream mb-3">
+                            <img src="${item.image}" alt="${item.title}"
+                                 onerror="this.src='https://placehold.co/600x600/FDF2E9/4A353B?text=${encodeURIComponent(item.title)}'"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-sm text-[10px] font-bold text-rose-pink shadow-sm">
+                                ${item.categoryLabel}
+                            </span>
+                        </div>
+                        <div class="px-1.5 pb-1.5 flex-1 flex flex-col justify-between">
+                            <h3 class="font-serif text-sm sm:text-base font-bold text-cocoa leading-snug group-hover:text-rose-pink transition">${item.title}</h3>
+                            <p class="text-[11px] sm:text-xs text-cocoa-light mt-1 line-clamp-2">${item.desc}</p>
+                        </div>
+                    `;
+                    card.addEventListener('click', () => openGalleryModal(item));
+                    galleryGrid.appendChild(card);
+                });
+            }
+
+            function openGalleryModal(item) {
+                document.getElementById('modal-image').src = item.image;
+                document.getElementById('modal-category').innerText = item.categoryLabel;
+                document.getElementById('modal-title').innerText = item.title;
+                document.getElementById('modal-desc').innerText = item.desc;
+                document.getElementById('modal-wa-btn').href = createWhatsAppUrl(
+                    `Halo  D'Beauty Studio! Saya tertarik mau pesan desain "${item.title}" (${item.categoryLabel}). Boleh tanya harga & slot kosongnya? 💖`
+                );
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+
+            function closeGalleryModal() {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+
+            closeModalBtn.addEventListener('click', closeGalleryModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeGalleryModal();
+            });
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-rose-pink', 'text-white');
+                        b.classList.add('bg-white', 'text-cocoa', 'border', 'border-soft-pink');
+                    });
+                    btn.classList.remove('bg-white', 'text-cocoa', 'border', 'border-soft-pink');
+                    btn.classList.add('bg-rose-pink', 'text-white');
+                    renderGallery(btn.getAttribute('data-filter'));
+                });
+            });
+
+            renderGallery('all');
+
+            // 6. SCROLL REVEAL ANIMATION
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+        });
+    </script>
+</body>
+</html>
